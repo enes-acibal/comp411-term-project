@@ -1,0 +1,51 @@
+# Data Configuration
+data:
+dataset_path: "data/raw/ffhq"
+processed_path: "data/processed"
+train_split: 0.8
+val_split: 0.1
+test_split: 0.1
+image_size: 256 # Start with 256, can increase to 512 later
+num_workers: 4
+# Model Configuration
+model:
+generator:
+input_channels: 1 # L channel only
+output_channels: 2 # AB channels
+base_filters: 64
+num_down: 8 # Number of downsampling layers
+use_dropout: true
+dropout_rate: 0.5
+discriminator:
+input_channels: 3 # L + AB channels
+base_filters: 64
+num_layers: 4
+use_sigmoid: false # Use MSE GAN loss
+# Training Configuration
+training:
+batch_size: 16
+num_epochs: 100
+learning_rate: 0.0002
+beta1: 0.5
+beta2: 0.999
+lambda_l1: 100 # Weight for L1 loss
+label_smoothing: 0.9 # For discriminator real labels
+# Learning rate scheduling
+lr_decay_start: 50 # Epoch to start decay
+lr_decay_rate: 0.5
+# Checkpointing
+save_frequency: 5 # Save every N epochs
+checkpoint_dir: "checkpoints"
+# Logging
+log_frequency: 100 # Log every N iterations
+sample_frequency: 500 # Generate samples every N iterations
+log_dir: "logs"
+# Evaluation Configuration
+evaluation:
+metrics: ["ssim", "psnr", "fid"]
+results_dir: "results"
+# Hardware Configuration
+hardware:
+device: "cuda" # or "cpu"
+mixed_precision: true # Use automatic mixed precision
+pin_memory: true
