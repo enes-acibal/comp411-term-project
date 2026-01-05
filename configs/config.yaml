@@ -6,7 +6,7 @@ data:
   val_split: 0.1
   test_split: 0.1
   image_size: 256 # Start with 256, can increase to 512 later
-  num_workers: 4
+  num_workers: 2
 # Model Configuration
 model:
   generator:
