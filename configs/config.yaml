@@ -10,17 +10,17 @@ data:
 # Model Configuration
 model:
   generator:
-  input_channels: 1 # L channel only
-  output_channels: 2 # AB channels
-  base_filters: 64
-  num_down: 8 # Number of downsampling layers
-  use_dropout: true
-  dropout_rate: 0.5
+    input_channels: 1 # L channel only
+    output_channels: 2 # AB channels
+    base_filters: 64
+    num_down: 8 # Number of downsampling layers
+    use_dropout: true
+    dropout_rate: 0.5
   discriminator:
-  input_channels: 3 # L + AB channels
-  base_filters: 64
-  num_layers: 4
-  use_sigmoid: false # Use MSE GAN loss
+    input_channels: 3 # L + AB channels
+    base_filters: 64
+    num_layers: 4
+    use_sigmoid: false # Use MSE GAN loss
 # Training Configuration
 training:
   batch_size: 16
