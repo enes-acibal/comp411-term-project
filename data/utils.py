@@ -100,7 +100,9 @@ def save_comparison_grid(L_batch, AB_batch, AB_pred, save_path, num_images=8):
         lab_pred = denormalize_lab(lab_pred)
         
         rgb_true = lab_to_rgb(lab_true[0])
+        lab_pred = lab_pred.detach()
         rgb_pred = lab_to_rgb(lab_pred[0])
+
         
         # Grayscale version (replicate L channel to RGB)
         L_gray = denormalize_lab(torch.cat([L, torch.zeros_like(AB_true)], dim=1))[:, 0:1]
