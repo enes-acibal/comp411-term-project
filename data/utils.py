@@ -83,8 +83,11 @@ def save_comparison_grid(L_batch, AB_batch, AB_pred, save_path, num_images=8):
         save_path: Path to save the image
         num_images: Number of images to include
     """
+    L_batch = L_batch.detach()
+    AB_batch = AB_batch.detach()
+    AB_pred = AB_pred.detach()
+
     num_images = min(num_images, L_batch.size(0))
-    
     rgb_images = []
     
     for i in range(num_images):

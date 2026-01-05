@@ -61,11 +61,12 @@ def lab_to_rgb(lab_image):
         RGB image in same format as input, range [0, 1]
     """
     if isinstance(lab_image, torch.Tensor):
+        lab_image = lab_image.detach()
         is_tensor = True
         device = lab_image.device
         if lab_image.dim() == 3 and lab_image.shape[0] == 3:
             # (C, H, W) -> (H, W, C)
-            lab_image = lab_image.permute(1, 2, 0).cpu().detach().numpy()
+            lab_image = lab_image.permute(1, 2, 0).cpu().numpy()
 
         else:
             lab_image = lab_image.cpu().detach().numpy()
