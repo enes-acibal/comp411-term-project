@@ -65,16 +65,10 @@ def lab_to_rgb(lab_image):
         device = lab_image.device
         if lab_image.dim() == 3 and lab_image.shape[0] == 3:
             # (C, H, W) -> (H, W, C)
-            if lab_image.requires_grad:
-                lab_image = lab_image.detach()
-
-            lab_image = lab_image.permute(1, 2, 0).cpu().numpy()
+            lab_image = lab_image.permute(1, 2, 0).cpu().detach().numpy()
 
         else:
-            if lab_image.requires_grad:
-                lab_image = lab_image.detach()
-                
-            lab_image = lab_image.cpu().numpy()
+            lab_image = lab_image.cpu().detach().numpy()
     else:
         is_tensor = False
     
