@@ -179,7 +179,8 @@ class ColorizationTrainer:
             
             # Generate samples
             if self.global_step % self.config['training']['sample_frequency'] == 0:
-                self.generate_samples(L_batch, AB_batch, AB_fake)
+                with torch.no_grad():
+                    self.generate_samples(L_batch, AB_batch, AB_fake)
             
             self.global_step += 1
         
@@ -217,6 +218,7 @@ class ColorizationTrainer:
         
         return avg_l1_loss
     
+    @torch.no_grad()
     def generate_samples(self, L_batch, AB_batch, AB_fake):
         """Generate and save sample images."""
         save_path = f'samples/epoch_{self.epoch}_step_{self.global_step}.png'
